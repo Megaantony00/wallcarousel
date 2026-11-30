@@ -1,0 +1,3 @@
+- Posizionamento preciso orizzontale e verticale nell'editor, con pulsanti indipendenti Centra X e Centra Y.
+- Il nome suggerito ora è il placeholder modificabile del campo nome; il pulsante ripristina il nome originale.
+- Le note di aggiornamento includono tutte le release successive a quella installata.

@@ -48,7 +48,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wallcarousel.app.AppLanguage
@@ -397,8 +396,6 @@ fun SettingsScreen(state: AppState, viewModel: AppViewModel) {
                   text = update.release.notes,
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
-                  maxLines = 6,
-                  overflow = TextOverflow.Ellipsis,
                 )
               }
               Button(onClick = viewModel::downloadAndInstallUpdate) {

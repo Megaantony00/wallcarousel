@@ -1,0 +1,3 @@
+- Precise horizontal and vertical positioning in the wallpaper editor, with independent Center X and Center Y buttons.
+- The suggested wallpaper name is now the editable placeholder of the name field; the restore button puts the original name back.
+- Update notes now include every release newer than the installed version.

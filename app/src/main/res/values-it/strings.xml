@@ -24,8 +24,8 @@
     <string name="cancel">Annulla</string>
     <string name="save">Salva</string>
     <string name="wallpaper_name_label">Nome</string>
+    <string name="restore_name">Ripristina nome originale</string>
     <string name="edit_wallpaper">Modifica sfondo</string>
-    <string name="wallpaper_source_name">Nome suggerito: %1$s</string>
     <string name="unsaved_changes_title">Modifiche non salvate</string>
     <string name="unsaved_changes_body">Vuoi salvare le modifiche prima di continuare?</string>
     <string name="discard_changes">Esci senza salvare</string>
@@ -70,6 +70,10 @@
     <string name="show_grid">Mostra griglia</string>
     <string name="hide_grid">Nascondi griglia</string>
     <string name="zoom">Zoom</string>
+    <string name="position_x">Posizione orizzontale</string>
+    <string name="position_y">Posizione verticale</string>
+    <string name="center_x">Centra X</string>
+    <string name="center_y">Centra Y</string>
     <string name="brightness">Luminosità</string>
     <string name="contrast">Contrasto</string>
     <string name="saturation">Saturazione</string>

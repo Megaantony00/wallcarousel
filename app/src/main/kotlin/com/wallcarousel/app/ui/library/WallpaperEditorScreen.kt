@@ -40,6 +40,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -452,8 +453,14 @@ private fun EditorControls(
       value = name,
       onValueChange = onNameChange,
       label = { Text(stringResource(R.string.wallpaper_name_label)) },
-      supportingText = {
-        Text(stringResource(R.string.wallpaper_source_name, namePlaceholder))
+      placeholder = { Text(namePlaceholder) },
+      trailingIcon = {
+        IconButton(onClick = { onNameChange(namePlaceholder) }) {
+          Icon(
+            imageVector = Icons.Default.Refresh,
+            contentDescription = stringResource(R.string.restore_name),
+          )
+        }
       },
       singleLine = true,
       modifier = Modifier.fillMaxWidth(),
@@ -616,6 +623,26 @@ private fun EditorControls(
       onValueChange = { onDraftChange(current.copy(zoom = it)) },
     )
     AdjustmentSlider(
+      label = stringResource(R.string.position_x),
+      valueLabel = "${(current.focalX * 100).roundToInt()}%",
+      value = current.focalX,
+      range = 0f..1f,
+      steps = 99,
+      onValueChange = { onDraftChange(current.copy(focalX = it)) },
+      actionLabel = stringResource(R.string.center_x),
+      onAction = { onDraftChange(current.copy(focalX = 0.5f)) },
+    )
+    AdjustmentSlider(
+      label = stringResource(R.string.position_y),
+      valueLabel = "${(current.focalY * 100).roundToInt()}%",
+      value = current.focalY,
+      range = 0f..1f,
+      steps = 99,
+      onValueChange = { onDraftChange(current.copy(focalY = it)) },
+      actionLabel = stringResource(R.string.center_y),
+      onAction = { onDraftChange(current.copy(focalY = 0.5f)) },
+    )
+    AdjustmentSlider(
       label = stringResource(R.string.brightness),
       valueLabel = "${(current.brightness * 100).roundToInt()}%",
       value = current.brightness,
@@ -696,10 +723,28 @@ private fun AdjustmentSlider(
   range: ClosedFloatingPointRange<Float>,
   steps: Int = 0,
   onValueChange: (Float) -> Unit,
+  actionLabel: String? = null,
+  onAction: (() -> Unit)? = null,
 ) {
   Column {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-      Text(text = label, style = MaterialTheme.typography.bodyMedium)
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Text(
+        text = label,
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.weight(1f),
+      )
+      if (actionLabel != null && onAction != null) {
+        TextButton(
+          onClick = onAction,
+          modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+          Text(text = actionLabel, style = MaterialTheme.typography.labelMedium)
+        }
+      }
       Text(
         text = valueLabel,
         style = MaterialTheme.typography.bodyMedium,

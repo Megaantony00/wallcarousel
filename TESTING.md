@@ -123,6 +123,20 @@ Con keyguard "Scorri" (PIN rimosso per il debug) e Home su "A ogni sblocco":
 5. Assegnazione Lock riportata a "disattivata" dopo il test; auto-rotazione
    ripristinata.
 
+## Centratura X/Y e nome (1.15)
+
+1. Editor sfondo: slider **Posizione orizzontale** e **Posizione verticale** con
+   step 1%. Impostando X a 25% e Y a 50%, i due valori restano indipendenti;
+   **Centra X** riporta solo X al 50%, **Centra Y** solo Y.
+2. Campo nome: la riga "Nome suggerito:" non c'è più. Con nome vuoto il campo
+   mostra il nome suggerito come placeholder quando riceve il focus; l'icona di
+   ripristino lo inserisce come valore modificabile.
+3. Le prove sono state fatte senza salvare; uscita con "Esci senza salvare" e
+   dati dello sfondo invariati.
+4. Updater: con installata 1.14 e release 1.15 + 1.14, le note mostrate
+   includono entrambe (test unitario `UpdateNotesTest`); le release vecchie e i
+   corpi vuoti sono esclusi.
+
 ## Da eseguire
 
 - Samsung DeX: richiede l'attivazione manuale dal tablet (pannello rapido o

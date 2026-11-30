@@ -24,8 +24,8 @@
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="wallpaper_name_label">Name</string>
+    <string name="restore_name">Restore original name</string>
     <string name="edit_wallpaper">Edit wallpaper</string>
-    <string name="wallpaper_source_name">Suggested name: %1$s</string>
     <string name="unsaved_changes_title">Unsaved changes</string>
     <string name="unsaved_changes_body">Save your changes before continuing?</string>
     <string name="discard_changes">Discard changes</string>
@@ -68,6 +68,10 @@
     <string name="show_grid">Show grid</string>
     <string name="hide_grid">Hide grid</string>
     <string name="zoom">Zoom</string>
+    <string name="position_x">Horizontal position</string>
+    <string name="position_y">Vertical position</string>
+    <string name="center_x">Center X</string>
+    <string name="center_y">Center Y</string>
     <string name="brightness">Brightness</string>
     <string name="contrast">Contrast</string>
     <string name="saturation">Saturation</string>

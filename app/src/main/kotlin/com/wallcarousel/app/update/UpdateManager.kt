@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 
 sealed interface UpdateState {
@@ -57,7 +58,15 @@ class UpdateManager(private val context: Context) {
   suspend fun checkForUpdates(): UpdateState = withContext(Dispatchers.IO) {
     _state.value = UpdateState.Checking
     try {
-      val json = JSONObject(fetchText(API_URL))
+      val releasesJson = JSONArray(fetchText(RELEASES_URL))
+      val published = (0 until releasesJson.length())
+        .mapNotNull { index -> releasesJson.optJSONObject(index) }
+        .filter { !it.optBoolean("draft") && !it.optBoolean("prerelease") }
+      val json = published.firstOrNull { it.optString("tag_name").isNotBlank() }
+      if (json == null) {
+        _state.value = UpdateState.Failed(UpdateState.Reason.CHECK)
+        return@withContext _state.value
+      }
       val tag = json.optString("tag_name").removePrefix("v").trim()
       if (tag.isBlank()) {
         _state.value = UpdateState.Failed(UpdateState.Reason.CHECK)
@@ -80,12 +89,22 @@ class UpdateManager(private val context: Context) {
         return@withContext _state.value
       }
 
+      val notes = cumulativeNotes(
+        releases = published.map { release ->
+          ReleaseNotesEntry(
+            tag = release.optString("tag_name"),
+            body = releaseBody(release),
+          )
+        },
+        installedVersion = installed,
+      )
+
       downloadedFile?.delete()
       downloadedFile = null
       availableRelease = UpdateRelease(
         versionName = tag,
         tag = json.optString("tag_name"),
-        notes = json.optString("body"),
+        notes = notes.ifBlank { releaseBody(json) },
         downloadUrl = downloadUrl,
         assetName = assetName,
       )
@@ -254,11 +273,30 @@ class UpdateManager(private val context: Context) {
   }
 
   private companion object {
-    const val API_URL = "https://api.github.com/repos/Megaantony00/WallCarousel/releases/latest"
+    const val RELEASES_URL =
+      "https://api.github.com/repos/Megaantony00/WallCarousel/releases?per_page=100"
     const val UPDATE_DIRECTORY = "updates"
     const val MAX_APK_BYTES = 80L * 1024 * 1024
   }
 }
+
+private fun releaseBody(release: JSONObject): String =
+  if (release.isNull("body")) "" else release.optString("body")
+
+internal data class ReleaseNotesEntry(val tag: String, val body: String)
+
+/**
+ * GitHub returns releases newest first. Keep every published version newer than
+ * the installed one, so the updater shows all intermediate changelogs instead
+ * of only the latest release.
+ */
+internal fun cumulativeNotes(
+  releases: List<ReleaseNotesEntry>,
+  installedVersion: String,
+): String = releases
+  .asSequence()
+  .filter { it.body.isNotBlank() && isNewerVersion(it.tag, installedVersion) }
+  .joinToString("\n\n") { it.body.trim() }
 
 internal fun isNewerVersion(remote: String, installed: String): Boolean {
   val remoteParts = versionParts(remote)
